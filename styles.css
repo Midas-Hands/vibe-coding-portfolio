@@ -1,0 +1,438 @@
+/* 기본 스타일 리셋 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* 우측 상단 작은 프로필 이미지 */
+.small-profile {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 1cm;
+    height: 1cm;
+    z-index: 1001;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border: 2px solid #191970;
+}
+
+.small-profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.small-profile:hover img {
+    filter: grayscale(0%);
+}
+
+/* 배경 패턴 효과 */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(25, 25, 112, 0.05) 0%, 
+        transparent 20%, 
+        transparent 80%, 
+        rgba(25, 25, 112, 0.05) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 프로필 섹션 */
+.profile-section {
+    padding: 60px 40px;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 프로필 카드 기본 스타일 */
+.profile-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* 프로필 이미지 카드 */
+.profile-image-card {
+    background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    grid-column: span 2;
+}
+
+.profile-image img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    filter: grayscale(100%);
+    transition: all 0.3s ease;
+}
+
+.profile-image img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+/* 이름 카드 */
+.name-card {
+    background: linear-gradient(135deg, #a8e6cf 0%, #88d8c0 100%);
+    text-align: center;
+    grid-column: span 2;
+}
+
+.name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2d3436;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.title {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #636e72;
+    margin: 0;
+}
+
+/* 연락처 카드들 */
+.contact-card {
+    background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+}
+
+.contact-card:nth-child(3) {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+}
+
+.contact-card:nth-child(4) {
+    background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+}
+
+.contact-card:nth-child(5) {
+    background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+}
+
+.contact-card:nth-child(6) {
+    background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    width: 100%;
+}
+
+.contact-item:hover {
+    transform: scale(1.05);
+}
+
+.label {
+    font-weight: 600;
+    color: #2d3436;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.value {
+    font-weight: 400;
+    color: #2d3436;
+    font-size: 1rem;
+    word-break: break-all;
+}
+
+/* 소셜미디어 섹션 */
+.social-section {
+    background-color: #191970;
+    padding: 30px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.social-link {
+    color: white;
+    font-size: 1.5rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.social-link:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* 안내 텍스트 섹션 */
+.info-section {
+    padding: 60px 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.info-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.greeting {
+    font-size: 2rem;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.instruction {
+    font-size: 1rem;
+    font-weight: 300;
+    color: #555;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+    cursor: pointer;
+    padding: 20px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.instruction:hover {
+    background-color: #f8f9fa;
+}
+
+/* 모바일 반응형 디자인 */
+@media (max-width: 768px) {
+    .profile-section {
+        padding: 40px 20px;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .profile-image-card,
+    .name-card {
+        grid-column: span 1;
+    }
+    
+    .profile-image img {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .name {
+        font-size: 2rem;
+    }
+    
+    .title {
+        font-size: 1.1rem;
+    }
+    
+    .profile-card {
+        padding: 20px;
+    }
+    
+    .contact-card {
+        min-height: 100px;
+    }
+    
+    .social-icons {
+        gap: 30px;
+    }
+    
+    .social-link {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+    
+    .info-section {
+        padding: 40px 20px;
+    }
+    
+    .greeting {
+        font-size: 1.5rem;
+    }
+    
+    .instruction {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-section {
+        padding: 30px 15px;
+    }
+    
+    .profile-image img {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .name {
+        font-size: 1.8rem;
+    }
+    
+    .title {
+        font-size: 1rem;
+    }
+    
+    .social-icons {
+        gap: 25px;
+    }
+    
+    .social-link {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .info-section {
+        padding: 30px 15px;
+    }
+    
+    .greeting {
+        font-size: 1.3rem;
+    }
+    
+    .instruction {
+        font-size: 0.85rem;
+    }
+}
+
+/* 애니메이션 효과 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-section,
+.social-section,
+.info-section {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.profile-section {
+    animation-delay: 0.1s;
+}
+
+.social-section {
+    animation-delay: 0.2s;
+}
+
+.info-section {
+    animation-delay: 0.3s;
+}
+
+/* 호버 효과 */
+.contact-item:hover .label {
+    color: #191970;
+    transition: color 0.3s ease;
+}
+
+/* 다크모드 스타일 */
+.dark-mode {
+    background-color: #1a1a1a !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .container {
+    background-color: #2d2d2d !important;
+}
+
+.dark-mode .name,
+.dark-mode .title,
+.dark-mode .label,
+.dark-mode .greeting {
+    color: #ffffff !important;
+}
+
+.dark-mode .value,
+.dark-mode .instruction {
+    color: #cccccc !important;
+}
+
+.dark-mode .contact-item:hover .label {
+    color: #4a9eff !important;
+}
+
+.dark-mode .contact-item:hover,
+.dark-mode .instruction:hover {
+    background-color: #3a3a3a !important;
+}
+
+/* 스크롤 효과 */
+@media (prefers-reduced-motion: no-preference) {
+    .profile-image img {
+        transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    
+    .social-link {
+        transition: all 0.3s ease;
+    }
+}
